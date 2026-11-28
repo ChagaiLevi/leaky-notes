@@ -1,0 +1,61 @@
+#!/bin/bash
+
+B="http://127.0.0.1:3001"
+F="Code: %{http_code}\nsize: %{size_download}\ntime: %{time_total}\n"
+# read -r -p "command? " name
+
+# 1. Build the command array (using -X POST, $B for URL, and -w "$F")
+if [[ "$1" == "preapere" ]]; then
+  alice=(curl -X POST -H "username: alice" -H "password: dummy-alice-password" -c alice.jar -s -i -w "$F" "$B/api/login")
+  bob=(curl -X POST -H "username: bob" -H "password: dummy-bob-password" -c bob.jar -s -i -w "$F" "$B/api/login")
+
+  # 2. Print the full command to the console
+  echo "Running: ${alice[*]}"
+  echo "Running: ${bob[*]}"
+
+  # 3. Execute the command
+  "${alice[@]}"
+  "${bob[@]}"
+elif [[ "$1" == "login" ]]; then
+  commandWithNoDeatils=(curl -X POST -s -i -w "\n$F" -H "username: alice" -H "password: dummy-alice-password" "$B/api/login")
+  commandUnknown=(curl -X POST -s -i -w "\n$F" -H "username: alice" -H "password: dummy-alice-password" "$B/api/login")
+
+  echo "Running: ${commandWithNoDeatils[*]}"
+  echo "Running: ${commandUnknown[*]}"
+
+  "${commandWithNoDeatils[@]}" > login-with-no-deatils.txt
+  "${commandUnknown[@]}" > login-success.txt
+
+  for i in {1..5}; do
+    command=(curl -X POST -s -i -w "\n$F\n" -H "username: alice" -H "password: dummy-alice" "$B/api/login")
+
+    "${command[@]}" >> login-with-wrong-password.txt
+    echo "${i}rd time"
+  done
+
+  for i in {1..5}; do
+    command=(curl -X POST -s -i -w "\n$F\n" -H "username: me" -H "password: dummy-alice" "$B/api/login")
+
+    "${command[@]}" >> login-wrong.txt
+    echo "${i}rd time"
+  done
+elif [[ "$1" == "users" ]]; then
+  number=0
+
+  for i in {1..3}; do
+    number=2
+
+
+    echo "$i $number"
+  done
+  echo "hi"
+elif [[ "$1" == "clean" ]]; then
+  THIS_SCRIPT=$(basename "$0")
+
+  # Find and delete all files in the current directory except this script and simple-cmd.sh
+  find . -maxdepth 1 -type f \
+    ! -name "$THIS_SCRIPT" \
+      ! -name "alice.jar" \
+        ! -name "bob.jar" \
+    -delete
+fi
