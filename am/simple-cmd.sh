@@ -17,7 +17,7 @@ if [[ "$1" == "preapere" ]]; then
   "${alice[@]}"
   "${bob[@]}"
 elif [[ "$1" == "login" ]]; then
-  commandWithNoDeatils=(curl -X POST -s -i -w "\n$F" -H "username: alice" -H "password: dummy-alice-password" "$B/api/login")
+  commandWithNoDeatils=(curl -X POST -s -i -w "\n$F" "$B/api/login")
   commandUnknown=(curl -X POST -s -i -w "\n$F" -H "username: alice" -H "password: dummy-alice-password" "$B/api/login")
 
   echo "Running: ${commandWithNoDeatils[*]}"
@@ -41,9 +41,9 @@ elif [[ "$1" == "login" ]]; then
   done
 elif [[ "$1" == "users" ]]; then
   number=2
-  unknown=(curl -s -i -H "Content-Type: application/json" -w "\n$F\n" "$B/api/users/$number")
-  alice=(curl -s -i -H "Content-Type: application/json" -b alice.jar -w "\n$F\n" "$B/api/users/$number")
-  bob=(curl -s -i -H "Content-Type: application/json" -b bob.jar -w "\n$F\n" "$B/api/users/$number")
+  unknown=(curl -s -i -w "\n$F\n" "$B/api/users/$number")
+  alice=(curl -s -i -b alice.jar -w "\n$F\n" "$B/api/users/$number")
+  bob=(curl -s -i -b bob.jar -w "\n$F\n" "$B/api/users/$number")
   {
     "${unknown[@]}"
     "${alice[@]}"
@@ -51,9 +51,9 @@ elif [[ "$1" == "users" ]]; then
   } >> number2.txt
 
   number=3
-  unknown=(curl -s -i -H "Content-Type: application/json" -w "\n$F\n" "$B/api/users/$number")
-  alice=(curl -s -i -H "Content-Type: application/json" -b alice.jar -w "\n$F\n" "$B/api/users/$number")
-  bob=(curl -s -i -H "Content-Type: application/json" -b bob.jar -w "\n$F\n" "$B/api/users/$number")
+  unknown=(curl -s -i -w "\n$F\n" "$B/api/users/$number")
+  alice=(curl -s -i -b alice.jar -w "\n$F\n" "$B/api/users/$number")
+  bob=(curl -s -i -b bob.jar -w "\n$F\n" "$B/api/users/$number")
   {
     "${unknown[@]}"
     "${alice[@]}"
@@ -61,9 +61,9 @@ elif [[ "$1" == "users" ]]; then
   } >> number3.txt
 
   number=99
-  unknown=(curl -s -i -H "Content-Type: application/json" -w "\n$F\n" "$B/api/users/$number")
-  alice=(curl -s -i -H "Content-Type: application/json" -b alice.jar -w "\n$F\n" "$B/api/users/$number")
-  bob=(curl -s -i -H "Content-Type: application/json" -b bob.jar -w "\n$F\n" "$B/api/users/$number")
+  unknown=(curl -s -i -w "\n$F\n" "$B/api/users/$number")
+  alice=(curl -s -i -b alice.jar -w "\n$F\n" "$B/api/users/$number")
+  bob=(curl -s -i -b bob.jar -w "\n$F\n" "$B/api/users/$number")
   {
     "${unknown[@]}"
     "${alice[@]}"
@@ -71,9 +71,9 @@ elif [[ "$1" == "users" ]]; then
   } >> number99.txt
 elif [[ "$1" == "home" ]]; then
   name="me"
-  unknown=(curl -s -i -H "Content-Type: application/json" -w "\n$F\n" "$B/api/users/$name")
-  alice=(curl -s -i -H "Content-Type: application/json" -b alice.jar -w "\n$F\n" "$B/api/users/$name")
-  bob=(curl -s -i -H "Content-Type: application/json" -b bob.jar -w "\n$F\n" "$B/api/users/$name")
+  unknown=(curl -s -i -w "\n$F\n" "$B/api/$name")
+  alice=(curl -s -i -b alice.jar -w "\n$F\n" "$B/api/$name")
+  bob=(curl -s -i -b bob.jar -w "\n$F\n" "$B/api/$name")
   {
     "${unknown[@]}"
     "${alice[@]}"
@@ -81,9 +81,9 @@ elif [[ "$1" == "home" ]]; then
   } >> me.txt
 
   name="products"
-  unknown=(curl -s -i -H "Content-Type: application/json" -w "\n$F\n" "$B/api/users/$name")
-  alice=(curl -s -i -H "Content-Type: application/json" -b alice.jar -w "\n$F\n" "$B/api/users/$name")
-  bob=(curl -s -i -H "Content-Type: application/json" -b bob.jar -w "\n$F\n" "$B/api/users/$name")
+  unknown=(curl -s -i -w "\n$F\n" "$B/api/$name")
+  alice=(curl -s -i -b alice.jar -w "\n$F\n" "$B/api/$name")
+  bob=(curl -s -i -b bob.jar -w "\n$F\n" "$B/api/$name")
   {
     "${unknown[@]}"
     "${alice[@]}"
@@ -91,9 +91,9 @@ elif [[ "$1" == "home" ]]; then
   } >> products.txt
 
   name="comments"
-  unknown=(curl -s -i -H "Content-Type: application/json" -w "\n$F\n" "$B/api/users/$name")
-  alice=(curl -s -i -H "Content-Type: application/json" -b alice.jar -w "\n$F\n" "$B/api/users/$name")
-  bob=(curl -s -i -H "Content-Type: application/json" -b bob.jar -w "\n$F\n" "$B/api/users/$name")
+  unknown=(curl -s -i -w "\n$F\n" "$B/api/$name")
+  alice=(curl -s -i -b alice.jar -w "\n$F\n" "$B/api/$name")
+  bob=(curl -s -i -b bob.jar -w "\n$F\n" "$B/api/$name")
   {
     "${unknown[@]}"
     "${alice[@]}"
@@ -101,15 +101,26 @@ elif [[ "$1" == "home" ]]; then
   } >> comments.txt
 elif [[ "$1" == "comment" ]]; then
   name="comments"
-  unknown=(curl -s -i -H "Content-Type: application/json" -d '{addComment: {name: "attacker", body: "Hello World!"}}' -w "\n$F\n" "$B/api/$name")
-  alice=(curl -s -i -H "Content-Type: application/json" -d '{addComment: {name: "attacker", body: "Hello World!"}}' -b alice.jar -w "\n$F\n" "$B/api/$name")
-  bob=(curl -s -i -H "Content-Type: application/json" -d '{addComment: {name: "attacker", body: "Hello World!"}}' -b bob.jar -w "\n$F\n" "$B/api/$name")
+  unknown=(curl -s -i -H "Content-Type: application/json" -d '{"addComment":{"name":"unknown","body":"Hello World!"}}' -w "\n$F\n" "$B/api/$name")
+  alice=(curl -s -i -H "Content-Type: application/json" -d '{"addComment":{"name":"alice","body":"Hello World!"}}' -b alice.jar -w "\n$F\n" "$B/api/$name")
+  bob=(curl -s -i -H "Content-Type: application/json" -d '{"addComment":{"name":"bob","body":"Hello World!"}}' -b alice.jar -w "\n$F\n" "$B/api/$name")
   {
     "${unknown[@]}"
     "${alice[@]}"
     "${bob[@]}"
   } >> comment.txt
-  echo "hello"
+elif [[ "$1" == "logout" ]]; then
+  name="logout"
+  unknown=(curl -s -i -w "\n$F\n" "$B/api/$name")
+  alice=(curl -s -i -b alice.jar -w "\n$F\n" "$B/api/$name")
+  bob=(curl -s -i -b bob.jar -w "\n$F\n" "$B/api/$name")
+  checkCookie=(curl -s -i -b alice.jar -w "\n$F\n" "$B/api/me")
+  {
+    "${unknown[@]}"
+    "${alice[@]}"
+    "${bob[@]}"
+    "${checkCookie[@]}"
+  } >> logout.txt
 elif [[ "$1" == "clean" ]]; then
   THIS_SCRIPT=$(basename "$0")
 

@@ -1,48 +1,51 @@
-HTTP/1.1 404 Not Found
+HTTP/1.1 200 OK
 X-Powered-By: Express
 Access-Control-Allow-Origin: http://127.0.0.1:5173
 Vary: Origin
 Access-Control-Allow-Credentials: true
 Content-Type: application/json; charset=utf-8
-Date: Sat, 28 Nov 2026 18:20:08 GMT
+Content-Length: 433
+ETag: W/"1b1-eSTuL8Ap82WcI9tIC3gyLsMqSI0"
+Date: Sat, 28 Nov 2026 20:10:10 GMT
 Connection: keep-alive
 Keep-Alive: timeout=5
-Content-Length: 0
 
+{"results":[{"id":1,"name":"Notebook","description":"A plain paper notebook for lab notes."},{"id":2,"name":"Mechanical Keyboard","description":"A compact keyboard with clicky keys."},{"id":3,"name":"USB Lamp","description":"A small adjustable desk lamp."},{"id":4,"name":"Practice Lock","description":"A transparent lock made for learning."},{"id":5,"name":"Sticker Pack","description":"Assorted fictional security-lab stickers."}]}
+Code: 200
+size: 433
+time: 0.003574
 
-Code: 404
-size: 0
-time: 0.003210
-
-HTTP/1.1 401 Unauthorized
+HTTP/1.1 200 OK
 X-Powered-By: Express
 Access-Control-Allow-Origin: http://127.0.0.1:5173
 Vary: Origin
 Access-Control-Allow-Credentials: true
 Content-Type: application/json; charset=utf-8
-Date: Sat, 28 Nov 2026 18:20:08 GMT
+Content-Length: 433
+ETag: W/"1b1-eSTuL8Ap82WcI9tIC3gyLsMqSI0"
+Date: Sat, 28 Nov 2026 20:10:10 GMT
 Connection: keep-alive
 Keep-Alive: timeout=5
-Content-Length: 0
 
+{"results":[{"id":1,"name":"Notebook","description":"A plain paper notebook for lab notes."},{"id":2,"name":"Mechanical Keyboard","description":"A compact keyboard with clicky keys."},{"id":3,"name":"USB Lamp","description":"A small adjustable desk lamp."},{"id":4,"name":"Practice Lock","description":"A transparent lock made for learning."},{"id":5,"name":"Sticker Pack","description":"Assorted fictional security-lab stickers."}]}
+Code: 200
+size: 433
+time: 0.003808
 
-Code: 401
-size: 0
-time: 0.002412
-
-HTTP/1.1 401 Unauthorized
+HTTP/1.1 200 OK
 X-Powered-By: Express
 Access-Control-Allow-Origin: http://127.0.0.1:5173
 Vary: Origin
 Access-Control-Allow-Credentials: true
 Content-Type: application/json; charset=utf-8
-Date: Sat, 28 Nov 2026 18:20:08 GMT
+Content-Length: 433
+ETag: W/"1b1-eSTuL8Ap82WcI9tIC3gyLsMqSI0"
+Date: Sat, 28 Nov 2026 20:10:10 GMT
 Connection: keep-alive
 Keep-Alive: timeout=5
-Content-Length: 0
 
-
-Code: 401
-size: 0
-time: 0.002592
+{"results":[{"id":1,"name":"Notebook","description":"A plain paper notebook for lab notes."},{"id":2,"name":"Mechanical Keyboard","description":"A compact keyboard with clicky keys."},{"id":3,"name":"USB Lamp","description":"A small adjustable desk lamp."},{"id":4,"name":"Practice Lock","description":"A transparent lock made for learning."},{"id":5,"name":"Sticker Pack","description":"Assorted fictional security-lab stickers."}]}
+Code: 200
+size: 433
+time: 0.003351
 

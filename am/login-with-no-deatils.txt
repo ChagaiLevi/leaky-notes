@@ -1,17 +1,15 @@
-HTTP/1.1 200 OK
+HTTP/1.1 401 Unauthorized
 X-Powered-By: Express
 Access-Control-Allow-Origin: http://127.0.0.1:5173
 Vary: Origin
 Access-Control-Allow-Credentials: true
-Set-Cookie: session=a4097409b4b11df2f75c9bba986c7a001744db72ee6dd124622fd1f2bb8fa48f; Path=/; HttpOnly; SameSite=Strict
 Content-Type: application/json; charset=utf-8
-Content-Length: 35
-ETag: W/"23-vl56QGuPYbdiMYmf3HIQhP74F7w"
-Date: Sat, 28 Nov 2026 18:12:26 GMT
+Date: Sat, 28 Nov 2026 20:09:44 GMT
 Connection: keep-alive
 Keep-Alive: timeout=5
+Content-Length: 0
 
-{"username":"alice","success":true}
-Code: 200
-size: 35
-time: 0.042477
+
+Code: 401
+size: 0
+time: 0.005091

@@ -4,7 +4,7 @@ Access-Control-Allow-Origin: http://127.0.0.1:5173
 Vary: Origin
 Access-Control-Allow-Credentials: true
 Content-Type: application/json; charset=utf-8
-Date: Sat, 28 Nov 2026 18:12:37 GMT
+Date: Sat, 28 Nov 2026 20:09:52 GMT
 Connection: keep-alive
 Keep-Alive: timeout=5
 Content-Length: 0
@@ -12,7 +12,7 @@ Content-Length: 0
 
 Code: 401
 size: 0
-time: 0.005445
+time: 0.009927
 
 HTTP/1.1 200 OK
 X-Powered-By: Express
@@ -22,14 +22,14 @@ Access-Control-Allow-Credentials: true
 Content-Type: application/json; charset=utf-8
 Content-Length: 91
 ETag: W/"5b-sVMGcsOjDGl435m0+JP+Xnq50d0"
-Date: Sat, 28 Nov 2026 18:12:37 GMT
+Date: Sat, 28 Nov 2026 20:09:52 GMT
 Connection: keep-alive
 Keep-Alive: timeout=5
 
 {"username":"alice","private_note":"FAKE account balance note: $48,750 in reserve account"}
 Code: 200
 size: 91
-time: 0.004590
+time: 0.005773
 
 HTTP/1.1 401 Unauthorized
 X-Powered-By: Express
@@ -37,7 +37,7 @@ Access-Control-Allow-Origin: http://127.0.0.1:5173
 Vary: Origin
 Access-Control-Allow-Credentials: true
 Content-Type: application/json; charset=utf-8
-Date: Sat, 28 Nov 2026 18:12:37 GMT
+Date: Sat, 28 Nov 2026 20:09:52 GMT
 Connection: keep-alive
 Keep-Alive: timeout=5
 Content-Length: 0
@@ -45,5 +45,5 @@ Content-Length: 0
 
 Code: 401
 size: 0
-time: 0.001979
+time: 0.003578
 
