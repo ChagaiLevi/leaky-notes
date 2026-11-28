@@ -1,0 +1,17 @@
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Access-Control-Allow-Origin: http://127.0.0.1:5173
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Set-Cookie: session=121b4b222f914d14b9804a997e8234fd1b91a891d02391142f11e4de708ea10c; Path=/; HttpOnly; SameSite=Strict
+Content-Type: application/json; charset=utf-8
+Content-Length: 35
+ETag: W/"23-vl56QGuPYbdiMYmf3HIQhP74F7w"
+Date: Sat, 28 Nov 2026 18:12:26 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"username":"alice","success":true}
+Code: 200
+size: 35
+time: 0.020410
