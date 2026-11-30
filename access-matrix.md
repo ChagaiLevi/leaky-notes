@@ -27,74 +27,141 @@
 > In each cell: ✓ allowed / ✗ denied, plus the status code that should come back. Example: `✗ 401`.
 > For a route that takes an ID: duplicate the row three times — the identity's **own** ID, **another user's** ID, and an ID that **does not exist** (e.g. 99).
 
-| #   | Request                               | anonymous | alice | bob   |
-| --- | ------------------------------------- | --------- | ----- | ----- |
-| 1A  | POST /api/login                       | ✗ 401     | ✗ 401 | ✗ 401 |
-| 1B  | POST /api/login + Alice's identifier  | ✓ 200     | ✓ 200 | ✗ 401 |
-| 1C  | POST /api/login + Bob's identifier    | ✓ 200     | ✗ 401 | ✓ 200 |
-| 2A  | GET /api/users/99                     | ✗ 404     | ✗ 404 | ✗404  |
-| 2B  | GET /api/users/2 + Alice's identifier | ✗ 404     | ✓ 200 | ✗ 403 |
-| 2C  | GET /api/users/3 + Bob's identifier   | ✗ 404     | ✗ 403 | ✓ 200 |
-| 3   | GET /api/me/                          | ✗ 401     | ✓ 200 | ✓ 200 |
-| 4   | GET /api/logout                       | ✓ 200     | ✓ 200 | ✓ 200 |
-| 5   | GET /api/products                     | ✓ 200     | ✓ 200 | ✓ 200 |
-| 6   | GET /api/comments                     | ✓ 200     | ✓ 200 | ✓ 200 |
-| 7   | POST /api/comments                    | ✓ 200     | ✓ 200 | ✓ 200 |
+| #   | Request                                              | anonymous | alice                  | bob                  |
+| --- | ---------------------------------------------------- | --------- | ---------------------- | -------------------- |
+| 1A  | POST /api/login (No Details)                         | ✗ 401     | -----                  | -----                |
+| 1B  | POST /api/login + alice + correct password           | ✓ 200     | -----                  | -----                |
+| 1C  | POST /api/login + alice + wrong password             | ✗ 401     | -----                  | -----                |
+| 1D  | POST /api/login + User does not exist                | ✗ 401     | -----                  | -----                |
+| 2A  | GET /api/users/99                                    | ✗ 401     | ✗ 404                  | ✗ 404                |
+| 2B  | GET /api/users/2                                     | ✗ 401     | ✓ 200                  | ✗ 404                |
+| 2C  | GET /api/users/3                                     | ✗ 401     | ✗ 404                  | ✓ 200                |
+| 3   | GET /api/me/                                         | ✗ 401     | ✓ 200                  | ✓ 200                |
+| 4A  | GET /api/logout                                      | ✓ 200     | ✓ 200                  | ✓ 200                |
+| 4B  | GET /api/me/ (with alice's old cookie, after logout) | -----     | ✗ 401                  | -----                |
+| 5   | GET /api/products                                    | ✓ 200     | ✓ 200                  | ✓ 200                |
+| 6   | GET /api/comments                                    | ✓ 200     | ✓ 200                  | ✓ 200                |
+| 7   | POST /api/comments                                   | ✗ 401     | ✓ 200 · saved as alice | ✓ 200 · saved as bob |
 
 ## 3. "Is" — after running
 
 > In each cell: the status code you actually got, plus a short note on the body. Mark ⚠️ on every cell that differs from table 2.
 > Last column: what the server terminal printed during the request (or "nothing").
 
-| #   | Request         | anonymous | alice | bob   | Server logged? |
-| --- | --------------- | --------- | ----- | ----- | -------------- |
-| 1A  | POST /api/login | ✗ 401     | ✗ 401 | ✗ 401 |                |
-| 2   |                 |           |       |       |                |
-| 3   |                 |           |       |       |                |
-| 4   |                 |           |       |       |                |
-| 5   |                 |           |       |       |                |
-| 6   |                 |           |       |       |                |
-| 7   |                 |           |       |       |                |
+| #   | Request                                              | anonymous                                                   | alice                                                                  | bob                                                                  | Server logged? |
+| --- | ---------------------------------------------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------- |
+| 1A  | POST /api/login (No Details)                         | ✗ 401 · 0B · 0.005091s                                      | -----                                                                  | -----                                                                | Nothing        |
+| 1B  | POST /api/login + alice + correct password           | ✓ 200 · 35B · 0.011752s · Profile of ID 2                   | -----                                                                  | -----                                                                | Nothing        |
+| 1C  | POST /api/login + alice + wrong password             | ✗ 401 · 0B · 0.0047788s                                     | -----                                                                  | -----                                                                | Nothing        |
+| 1D  | POST /api/login + User does not exist                | ✗ 401 · 0B · 0.0037792s                                     | -----                                                                  | -----                                                                | Nothing        |
+| 2A  | GET /api/users/99                                    | ⚠️ ✗ 404 · 0B · 0.002165s                                    | ✗ 404 · 0B · 0.002667s                                                 | ✗ 404 · 0B · 0.001834s                                               | Nothing        |
+| 2B  | GET /api/users/2                                     | ⚠️ ✗ 404 · 0B · 0.009927s                                    | ✓ 200 · 91B · 0.005773s · Profile of ID 2                              | ⚠️ ✗ 403 · 0B · 0.003578s                                             | Nothing        |
+| 2C  | GET /api/users/3                                     | ⚠️ ✗ 404 · 0B · 0.003337s                                    | ⚠️ ✗ 403 · 0B · 0.003231s                                               | ✓ 200 · 87B · 0.003577s · Profile of ID 3                            | Nothing        |
+| 3   | GET /api/me/                                         | ✗ 401 · 0B · 0.007728s                                      | ✓ 200 · 36B · 0.004305s · Profile of ID 2                              | ✓ 200 · 34B · 0.005632s · Profile of ID 3                            | Nothing        |
+| 4A  | GET /api/logout                                      | ✓ 200 · 37B · 0.004878s                                     | ✓ 200 · 37B · 0.012126s                                                | ✓ 200 · 37B · 0.012399s                                              | Nothing        |
+| 4B  | GET /api/me/ (with alice's old cookie, after logout) | -----                                                       | ✗ 401 · 0B · 0.001899s                                                 | -----                                                                | Nothing        |
+| 5   | GET /api/products                                    | ✓ 200 · 433B · 0.003574s                                    | ✓ 200 · 433B · 0.003808s                                               | ✓ 200 · 433B · 0.003351s                                             | Nothing        |
+| 6   | GET /api/comments                                    | ✓ 200 · 288B · 0.003877s                                    | ✓ 200 · 288B · 0.005065s                                               | ✓ 200 · 288B · 0.002364s                                             | Nothing        |
+| 7   | POST /api/comments                                   | ⚠️ ✓ 200 · 59B · 0.039051s · Saved under the name: "unknown" | ⚠️ ✓ 200 · 59B · 0.008969s · Saved under the name: "alice the Imposter" | ⚠️ ✓ 200 · 59B · 0.007446s · Saved under the name: "bob the Imposter" | Nothing        |
 
 ## 4. Gaps
 
 > One entry per ⚠️ in table 3. Copy the block for each gap.
 
-### Gap AM-01 — short title
+### Gap AM-01 — Login Requirement
 
 **Exact request:**
 
 ```bash
+B="http://127.0.0.1:3001"
+F="Code: %{http_code}\nsize: %{size_download}\ntime: %{time_total}\n"
+number=99
+curl -s -i -w "\n$F\n" "$B/api/users/$number"
 
+number=2
+curl -s -i -w "\n$F\n" "$B/api/users/$number"
+
+number=3
+curl -s -i -w "\n$F\n" "$B/api/users/$number"
 ```
 
-|                                   |                                                              |
-| --------------------------------- | ------------------------------------------------------------ |
-| Identity                          |                                                              |
-| Expected                          |                                                              |
-| Got                               |                                                              |
-| Question that broke               | identification / authentication / authorization / accounting |
-| Why that one (one sentence)       |                                                              |
-| What an attacker learns or can do |                                                              |
-| Proven / estimated                |                                                              |
+|                                   |                                                                                                           |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Identity                          | 2A, 2B and 2C · anonymous                                                                                 |
+| Expected                          | Status code: 401                                                                                          |
+| Got                               | Status code: 404                                                                                          |
+| Question that broke               | authentication                                                                                            |
+| Why that one (one sentence)       | Because it shouldn't expose information to an anonymous user before they log in.                          |
+| What an attacker learns or can do | To examine the server without registration. It is essentially intelligence gathering, without an attack.  |
+| Proven / estimated                | Proven - Test the server without requiring registration. Estimated - Gathering intelligence on the server |
 
-### Gap AM-02 — short title
+### Gap AM-02 — Oracle Exposure
 
 **Exact request:**
 
 ```bash
+B="http://127.0.0.1:3001"
+F="Code: %{http_code}\nsize: %{size_download}\ntime: %{time_total}\n"
+number=2
+curl -s -i -b bob.jar -w "\n$F\n" "$B/api/users/$number"
 
+number=3
+curl -s -i -b alice.jar -w "\n$F\n" "$B/api/users/$number"
 ```
 
-|                                   |                                                              |
-| --------------------------------- | ------------------------------------------------------------ |
-| Identity                          |                                                              |
-| Expected                          |                                                              |
-| Got                               |                                                              |
-| Question that broke               | identification / authentication / authorization / accounting |
-| Why that one (one sentence)       |                                                              |
-| What an attacker learns or can do |                                                              |
-| Proven / estimated                |                                                              |
+|                                   |                                                                                                                                                                                                                                               |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Identity                          | 2B - alice · 2C - bob                                                                                                                                                                                                                         |
+| Expected                          | Status code: 404                                                                                                                                                                                                                              |
+| Got                               | Status code: 403                                                                                                                                                                                                                              |
+| Question that broke               | identification                                                                                                                                                                                                                                |
+| Why that one (one sentence)       | This doesn't compromise authorization, but it does reveal that the entity exists—even though it lacks authorization.                                                                                                                          |
+| What an attacker learns or can do | If he is registered, he can tell when he has reached something confidential, and when he has reached a page that does not exist.                                                                                                              |
+| Proven / estimated                | Proven - He can tell that there is something on the page, but he does not have permission to access it. Estimated - He can tell when a page does not exist and when it does, and this can also encourage him to search for more secret pages. |
+
+### Gap AM-03 — Permission to post a comment
+
+**Exact request:**
+
+```bash
+B="http://127.0.0.1:3001"
+F="Code: %{http_code}\nsize: %{size_download}\ntime: %{time_total}\n"
+name="comments"
+curl -s -i -H "Content-Type: application/json" -d '{"addComment":{"name":"unknown","body":"Hello World!"}}' -w "\n$F\n" "$B/api/$name
+```
+
+|                                   |                                                                                                                                                             |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Identity                          | 7 · anonymous                                                                                                                                               |
+| Expected                          | Status code: 401                                                                                                                                            |
+| Got                               | Status code: 200                                                                                                                                            |
+| Question that broke               | authorization                                                                                                                                               |
+| Why that one (one sentence)       | Because an anonymous user can post a comment without registering or logging in.                                                                             |
+| What an attacker learns or can do | Posting comments and attempting to inject XSS without logging in at all—and without any identification of who the user is.                                  |
+| Proven / estimated                | Proven - Anonymous users can post comments. Estimated - They can perform XSS injections and test for vulnerabilities without their identity being detected. |
+
+### Gap AM-04 — Writing a comment without using one's real name
+
+**Exact request:**
+
+```bash
+B="http://127.0.0.1:3001"
+F="Code: %{http_code}\nsize: %{size_download}\ntime: %{time_total}\n"
+name="comments"
+curl -s -i -H "Content-Type: application/json" -d '{"addComment":{"name":"alice the Imposter","body":"Hello World!"}}' -b alice.jar -w "\n$F\n" "$B/api/$name"
+curl -s -i -H "Content-Type: application/json" -d '{"addComment":{"name":"bob the Imposter","body":"Hello World!"}}' -b alice.jar -w "\n$F\n" "$B/api/$name"
+```
+
+|                                   |                                                                                                                                                                        |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Identity                          | 7 · alice and bob                                                                                                                                                      |
+| Expected                          | Status code: 401                                                                                                                                                       |
+| Got                               | Status code: 200                                                                                                                                                       |
+| Question that broke               | identification                                                                                                                                                         |
+| Why that one (one sentence)       | Because he can choose not to write his real name in the comments.                                                                                                      |
+| What an attacker learns or can do | Posting comments under other users' names, faking user identities, and exploiting a vulnerability while impersonating another user.                                    |
+| Proven / estimated                | Proven - He does not have to write the user's real name. Estimated - To fake comments under other users' names and frame them for things that he actually did himself. |
+
 
 ## 5. Optional — one fix
 

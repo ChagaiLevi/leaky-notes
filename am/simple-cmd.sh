@@ -102,8 +102,8 @@ elif [[ "$1" == "home" ]]; then
 elif [[ "$1" == "comment" ]]; then
   name="comments"
   unknown=(curl -s -i -H "Content-Type: application/json" -d '{"addComment":{"name":"unknown","body":"Hello World!"}}' -w "\n$F\n" "$B/api/$name")
-  alice=(curl -s -i -H "Content-Type: application/json" -d '{"addComment":{"name":"alice","body":"Hello World!"}}' -b alice.jar -w "\n$F\n" "$B/api/$name")
-  bob=(curl -s -i -H "Content-Type: application/json" -d '{"addComment":{"name":"bob","body":"Hello World!"}}' -b alice.jar -w "\n$F\n" "$B/api/$name")
+  alice=(curl -s -i -H "Content-Type: application/json" -d '{"addComment":{"name":"alice the Imposter","body":"Hello World!"}}' -b alice.jar -w "\n$F\n" "$B/api/$name")
+  bob=(curl -s -i -H "Content-Type: application/json" -d '{"addComment":{"name":"bob the Imposter","body":"Hello World!"}}' -b alice.jar -w "\n$F\n" "$B/api/$name")
   {
     "${unknown[@]}"
     "${alice[@]}"
