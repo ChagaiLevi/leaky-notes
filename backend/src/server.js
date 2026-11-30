@@ -42,22 +42,19 @@ app.post("/api/login", (_request, _response) => {
 });
 
 app.get("/api/users/:id", (_request, _response) => {
-  const id = _request.params.id;
+  const id = Number(_request.params.id);
   const user = db.prepare("SELECT username, private_note FROM users WHERE id = ?").get(id);
   // const sessionUser = _request.cookies.session;
   const userIdVerify = db.prepare("SELECT user_id FROM sessions WHERE session_id = ?").get(_request.cookies.session);
 
-  if (!userIdVerify && !user) {
+  if (!userIdVerify || userIdVerify === undefined) {
+    _response.status(401).json();
+  }
+  else if (userIdVerify && userIdVerify !== undefined && userIdVerify.user_id !== id) {
     _response.status(404).json();
   }
-  else if (user && userIdVerify && userIdVerify.user_id == Number(id)) {
+  else if (user && userIdVerify && userIdVerify.user_id == id) {
     _response.json(user);
-  }
-  else if (user) {
-    _response.status(401).json();
-  }
-  else {
-    _response.status(401).json();
   }
 });
 

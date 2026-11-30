@@ -184,8 +184,8 @@ The ranges overlap. However, there is one measurement that causes a sharp spike 
 
 |                                                          |                                                     |
 | -------------------------------------------------------- | --------------------------------------------------- |
-| Which gap                                                |                                                     |
-| What I changed (file and line)                           |                                                     |
+| Which gap                                                | AM-01 — Login Requirement                           |
+| What I changed (file and line)                           | `../backend/src/server.js` line 44 - 59             |
 | Code version after the fix                               |                                                     |
 | Re-test: the exact same requests, and what came back now |                                                     |
 | Status                                                   | Fixed (my claim) / Verified (re-ran, with evidence) |
