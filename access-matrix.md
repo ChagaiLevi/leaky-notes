@@ -62,7 +62,7 @@
 | 4B  | GET /api/me/ (with alice's old cookie, after logout) | -----                                                       | ✗ 401 · 0B · 0.001899s                                                 | -----                                                                | Nothing        |
 | 5   | GET /api/products                                    | ✓ 200 · 433B · 0.003574s                                    | ✓ 200 · 433B · 0.003808s                                               | ✓ 200 · 433B · 0.003351s                                             | Nothing        |
 | 6   | GET /api/comments                                    | ✓ 200 · 288B · 0.003877s                                    | ✓ 200 · 288B · 0.005065s                                               | ✓ 200 · 288B · 0.002364s                                             | Nothing        |
-| 7   | POST /api/comments                                   | ⚠️ ✓ 200 · 59B · 0.039051s · Saved under the name: "unknown" | ⚠️ ✓ 200 · 59B · 0.008969s · Saved under the name: "alice the Imposter" | ⚠️ ✓ 200 · 59B · 0.007446s · Saved under the name: "bob the Imposter" | Nothing        |
+| 7   | POST /api/comments                                   | ⚠️ ✓ 200 · 59B · 0.027601s · Saved under the name: "unknown" | ⚠️ ✓ 200 · 59B · 0.010116s · Saved under the name: "alice the Imposter" | ⚠️ ✓ 200 · 59B · 0.016909s · Saved under the name: "bob the Imposter" | Nothing        |
 
 ## 4. Gaps
 
@@ -85,15 +85,15 @@ number=3
 curl -s -i -w "\n$F\n" "$B/api/users/$number"
 ```
 
-|                                   |                                                                                                           |
-| --------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| Identity                          | 2A, 2B and 2C · anonymous                                                                                 |
-| Expected                          | Status code: 401                                                                                          |
-| Got                               | Status code: 404                                                                                          |
-| Question that broke               | authentication                                                                                            |
-| Why that one (one sentence)       | Because it shouldn't expose information to an anonymous user before they log in.                          |
-| What an attacker learns or can do | To examine the server without registration. It is essentially intelligence gathering, without an attack.  |
-| Proven / estimated                | Proven - Test the server without requiring registration. Estimated - Gathering intelligence on the server |
+|                                   |                                                                                                                                                                  |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Identity                          | 2A, 2B and 2C · anonymous                                                                                                                                        |
+| Expected                          | Status code: 401                                                                                                                                                 |
+| Got                               | Status code: 404                                                                                                                                                 |
+| Question that broke               | authentication                                                                                                                                                   |
+| Why that one (one sentence)       | With a 404, the client might think they made a mistake and try again and again. With a 401, the client would understand that the server requires authentication. |
+| What an attacker learns or can do | Nothing.                                                                                                                                                         |
+| Proven / estimated                | Proven - Instead of telling the user that they need to log in, the server says "does not exist". Estimated - None                                                |
 
 ### Gap AM-02 — Oracle Exposure
 
@@ -109,15 +109,15 @@ number=3
 curl -s -i -b alice.jar -w "\n$F\n" "$B/api/users/$number"
 ```
 
-|                                   |                                                                                                                                                                                                                                               |
-| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Identity                          | 2B - alice · 2C - bob                                                                                                                                                                                                                         |
-| Expected                          | Status code: 404                                                                                                                                                                                                                              |
-| Got                               | Status code: 403                                                                                                                                                                                                                              |
-| Question that broke               | identification                                                                                                                                                                                                                                |
-| Why that one (one sentence)       | This doesn't compromise authorization, but it does reveal that the entity exists—even though it lacks authorization.                                                                                                                          |
-| What an attacker learns or can do | If he is registered, he can tell when he has reached something confidential, and when he has reached a page that does not exist.                                                                                                              |
-| Proven / estimated                | Proven - He can tell that there is something on the page, but he does not have permission to access it. Estimated - He can tell when a page does not exist and when it does, and this can also encourage him to search for more secret pages. |
+|                                   |                                                                                                                                                                                                                   |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Identity                          | 2B - bob · 2C - alice                                                                                                                                                                                             |
+| Expected                          | Status code: 404                                                                                                                                                                                                  |
+| Got                               | Status code: 403                                                                                                                                                                                                  |
+| Question that broke               | authorization                                                                                                                                                                                                     |
+| Why that one (one sentence)       | Because he can see which IDs are correct, and which are not.                                                                                                                                                      |
+| What an attacker learns or can do | If he is registered, he can tell when it reached an existing user and when it reached a non-existent user.                                                                                                        |
+| Proven / estimated                | Proven - He can see that there is a user with this ID, but he does not have permission to access it. Estimated - He can determine how many users are in the system, and he will have a list of valid identifiers. |
 
 ### Gap AM-03 — Permission to post a comment
 
@@ -127,7 +127,7 @@ curl -s -i -b alice.jar -w "\n$F\n" "$B/api/users/$number"
 B="http://127.0.0.1:3001"
 F="Code: %{http_code}\nsize: %{size_download}\ntime: %{time_total}\n"
 name="comments"
-curl -s -i -H "Content-Type: application/json" -d '{"addComment":{"name":"unknown","body":"Hello World!"}}' -w "\n$F\n" "$B/api/$name
+curl -s -i -H "Content-Type: application/json" -d '{"addComment":{"name":"unknown","body":"Hello World!"}}' -w "\n$F\n" "$B/api/$name"
 ```
 
 |                                   |                                                                                                                                                             |
@@ -135,7 +135,7 @@ curl -s -i -H "Content-Type: application/json" -d '{"addComment":{"name":"unknow
 | Identity                          | 7 · anonymous                                                                                                                                               |
 | Expected                          | Status code: 401                                                                                                                                            |
 | Got                               | Status code: 200                                                                                                                                            |
-| Question that broke               | authorization                                                                                                                                               |
+| Question that broke               | authentication                                                                                                                                              |
 | Why that one (one sentence)       | Because an anonymous user can post a comment without registering or logging in.                                                                             |
 | What an attacker learns or can do | Posting comments and attempting to inject XSS without logging in at all—and without any identification of who the user is.                                  |
 | Proven / estimated                | Proven - Anonymous users can post comments. Estimated - They can perform XSS injections and test for vulnerabilities without their identity being detected. |
@@ -149,19 +149,36 @@ B="http://127.0.0.1:3001"
 F="Code: %{http_code}\nsize: %{size_download}\ntime: %{time_total}\n"
 name="comments"
 curl -s -i -H "Content-Type: application/json" -d '{"addComment":{"name":"alice the Imposter","body":"Hello World!"}}' -b alice.jar -w "\n$F\n" "$B/api/$name"
-curl -s -i -H "Content-Type: application/json" -d '{"addComment":{"name":"bob the Imposter","body":"Hello World!"}}' -b alice.jar -w "\n$F\n" "$B/api/$name"
+curl -s -i -H "Content-Type: application/json" -d '{"addComment":{"name":"bob the Imposter","body":"Hello World!"}}' -b bob.jar -w "\n$F\n" "$B/api/$name"
 ```
 
-|                                   |                                                                                                                                                                        |
-| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Identity                          | 7 · alice and bob                                                                                                                                                      |
-| Expected                          | Status code: 401                                                                                                                                                       |
-| Got                               | Status code: 200                                                                                                                                                       |
-| Question that broke               | identification                                                                                                                                                         |
-| Why that one (one sentence)       | Because he can choose not to write his real name in the comments.                                                                                                      |
-| What an attacker learns or can do | Posting comments under other users' names, faking user identities, and exploiting a vulnerability while impersonating another user.                                    |
-| Proven / estimated                | Proven - He does not have to write the user's real name. Estimated - To fake comments under other users' names and frame them for things that he actually did himself. |
+|                                   |                                                                                                                                                                                             |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Identity                          | 7 · alice and bob (with cookie)                                                                                                                                                             |
+| Expected                          | JSON: "name":"alice" · "name":"bob"                                                                                                                                                         |
+| Got                               | JSON: "name":"alice the Imposter" · "name":"bob the Imposter"                                                                                                                               |
+| Question that broke               | identification                                                                                                                                                                              |
+| Why that one (one sentence)       | This is because the server does not attribute the comment to the logged-in user; instead, it allows the user to decide which name they want to use.                                         |
+| What an attacker learns or can do | Posting comments under other users' names, faking user identities, and exploiting a vulnerability while impersonating another user.                                                         |
+| Proven / estimated                | Proven - He is not required to use the user's real name. Estimated – He can forge comments under the names of other users, and can frame other users for actions that he himself committed. |
 
+### Gap AM-05 — Logs
+
+|                                   |                                                                                                                                                             |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Identity                          | all requests in table 3, all identities                                                                                                                     |
+| Expected                          | The site should record significant events—such as failed logins or blocked access—along with details on who was involved, when it occurred, and the source. |
+| Got                               | The server is not writing logs.                                                                                                                             |
+| Question that broke               | accounting                                                                                                                                                  |
+| Why that one (one sentence)       | Since the defender needs to know if something unusual is happening on the server, the problem is that, in this case, there is no such log.                  |
+| What an attacker learns or can do | Testing for various vulnerabilities; running various hacking tools on the server without detection or documentation of the actions.                         |
+| Proven / estimated                | Proven - The server is not writing logs. Estimated - None.                                                                                                  |
+
+
+### Checked — no gap found
+For 1C, the range was from 0.002721 to 0.007623.
+For 1D, it was from 0.002441 to 0.004586.
+The ranges overlap. However, there is one measurement that causes a sharp spike in 1C; aside from that, no consistent difference was found.
 
 ## 5. Optional — one fix
 
