@@ -182,10 +182,18 @@ The ranges overlap. However, there is one measurement that causes a sharp spike 
 
 ## 5. Optional — one fix
 
-|                                                          |                                                     |
-| -------------------------------------------------------- | --------------------------------------------------- |
-| Which gap                                                | AM-01 — Login Requirement                           |
-| What I changed (file and line)                           | `../backend/src/server.js` line 44 - 59             |
-| Code version after the fix                               |                                                     |
-| Re-test: the exact same requests, and what came back now |                                                     |
-| Status                                                   | Fixed (my claim) / Verified (re-ran, with evidence) |
+|                                                          |                                                                                                                                           |
+| -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Which gap                                                | AM-01 — Login Requirement · Gap AM-02 — Oracle Exposure                                                                                   |
+| What I changed (file and line)                           | `../backend/src/server.js` line 44 - 59                                                                                                   |
+| Code version after the fix                               | 836e3a1                                                                                                                                   |
+| Re-test: the exact same requests, and what came back now | For the anonymous case, a 401 was received instead of the expected 404. For users, a 404 is received instead of a 403 for an existing ID. |
+| Status                                                   | Verified (re-ran, with evidence)                                                                                                          |
+
+**Re-test table** — only the rows of the route you fixed, all identities. Mark ✓ where the cell now matches table 2.
+ 
+| #   | Request (method + path) | anonymous              | alice                                     | bob                                       |
+| --- | ----------------------- | ---------------------- | ----------------------------------------- | ----------------------------------------- |
+| 2A  | GET /api/users/99       | ✗ 401 · 0B · 0.002495s | ✗ 404 · 0B · 0.003293s                    | ✗ 404 · 0B · 0.002500s                    |
+| 2B  | GET /api/users/2        | ✗ 401 · 0B · 0.010726s | ✓ 200 · 91B · 0.004457s · Profile of ID 2 | ✗ 404 · 0B · 0.003458s                    |
+| 2C  | GET /api/users/3        | ✗ 401 · 0B · 0.002456s | ✗ 404 · 0B · 0.002795s                    | ✓ 200 · 87B · 0.002397s · Profile of ID 3 |
