@@ -4,7 +4,7 @@
 
 |                |                                                                               |
 | -------------- | ----------------------------------------------------------------------------- |
-| Date           | 25/11/2026                                                                    |
+| Date           | 28/11/2026 - 30/11/2026                                                       |
 | Code version   | e6aa02d                                                                       |
 | Environment    | WSL, `http://127.0.0.1:3001`                                                  |
 | Starting state | Seeded data/leaky-notes.db with dummy users, products, and comments.          |
@@ -192,8 +192,8 @@ The ranges overlap. However, there is one measurement that causes a sharp spike 
 
 **Re-test table** — only the rows of the route you fixed, all identities. Mark ✓ where the cell now matches table 2.
  
-| #   | Request (method + path) | anonymous              | alice                                     | bob                                       |
-| --- | ----------------------- | ---------------------- | ----------------------------------------- | ----------------------------------------- |
-| 2A  | GET /api/users/99       | ✗ 401 · 0B · 0.002495s | ✗ 404 · 0B · 0.003293s                    | ✗ 404 · 0B · 0.002500s                    |
-| 2B  | GET /api/users/2        | ✗ 401 · 0B · 0.010726s | ✓ 200 · 91B · 0.004457s · Profile of ID 2 | ✗ 404 · 0B · 0.003458s                    |
-| 2C  | GET /api/users/3        | ✗ 401 · 0B · 0.002456s | ✗ 404 · 0B · 0.002795s                    | ✓ 200 · 87B · 0.002397s · Profile of ID 3 |
+| #   | Request (method + path) | anonymous              | alice                                       | bob                                         |
+| --- | ----------------------- | ---------------------- | ------------------------------------------- | ------------------------------------------- |
+| 2A  | GET /api/users/99       | ✗ 401 · 0B · 0.002495s | ✗ 404 · 0B · 0.003293s                      | ✗ 404 · 0B · 0.002500s                      |
+| 2B  | GET /api/users/2        | ✗ 401 · 0B · 0.010726s | ✅ ✓ 200 · 91B · 0.004457s · Profile of ID 2 | ✗ 404 · 0B · 0.003458s                      |
+| 2C  | GET /api/users/3        | ✗ 401 · 0B · 0.002456s | ✗ 404 · 0B · 0.002795s                      | ✅ ✓ 200 · 87B · 0.002397s · Profile of ID 3 |
