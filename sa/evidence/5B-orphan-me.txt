@@ -1,0 +1,20 @@
+# 5B · Orphan session (user 99 does not exist) on /api/me/
+# B=http://127.0.0.1:3001
+
+$ sqlite3 ../backend/data/leaky-notes.db "INSERT INTO sessions (session_id, user_id) VALUES ('orphan-test', 99);"
+
+$ curl -s -i --max-time 5 -b "session=orphan-test" "$B/api/me/"
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Access-Control-Allow-Origin: http://127.0.0.1:5173
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Content-Type: application/json; charset=utf-8
+Content-Length: 2
+ETag: W/"2-vyGp6PvFo4RvsFtPoIWeCReyIC8"
+Date: Tue, 08 Dec 2026 11:26:16 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{}
+

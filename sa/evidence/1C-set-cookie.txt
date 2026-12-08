@@ -1,0 +1,38 @@
+# 1C · Two logins as alice: Set-Cookie and jar field 5
+# B=http://127.0.0.1:3001
+
+$ curl -s -i -X POST -H "username: alice" -H "password: dummy-alice-password" -c a1.jar "$B/api/login"
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Access-Control-Allow-Origin: http://127.0.0.1:5173
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Set-Cookie: session=4f04f5052a9ae9ecc50eada7373328e2e165350da8bcf7c1ac7d302652e723e4; Path=/; HttpOnly; SameSite=Strict
+Content-Type: application/json; charset=utf-8
+Content-Length: 35
+ETag: W/"23-vl56QGuPYbdiMYmf3HIQhP74F7w"
+Date: Tue, 08 Dec 2026 11:26:14 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"username":"alice","success":true}
+
+$ curl -s -i -X POST -H "username: alice" -H "password: dummy-alice-password" -c a2.jar "$B/api/login"
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Access-Control-Allow-Origin: http://127.0.0.1:5173
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Set-Cookie: session=167d983f84a67bb6ca6b71c8fc2c1c424e3ab1031bc9a2b488602bdd1c738dc1; Path=/; HttpOnly; SameSite=Strict
+Content-Type: application/json; charset=utf-8
+Content-Length: 35
+ETag: W/"23-vl56QGuPYbdiMYmf3HIQhP74F7w"
+Date: Tue, 08 Dec 2026 11:26:15 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"username":"alice","success":true}
+
+$ tail -n 1 a1.jar | cut -f5
+0
+

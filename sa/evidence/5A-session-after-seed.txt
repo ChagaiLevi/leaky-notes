@@ -1,0 +1,43 @@
+# 5A · Session after npm run seed
+# B=http://127.0.0.1:3001
+
+$ curl -s -X POST -H "username: alice" -H "password: dummy-alice-password" -c fresh.jar "$B/api/login"
+{"username":"alice","success":true}
+
+$ curl -s -i -b fresh.jar "$B/api/me/"
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Access-Control-Allow-Origin: http://127.0.0.1:5173
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Content-Type: application/json; charset=utf-8
+Content-Length: 36
+ETag: W/"24-1PtX0BgrtAbTSmX/DBWQ3lrpHC8"
+Date: Tue, 08 Dec 2026 11:26:16 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"user":{"id":2,"username":"alice"}}
+
+$ (cd ../backend && npm run seed)
+
+> leaky-notes-backend@1.0.0 seed
+> node scripts/seed.js
+
+Seeded data/leaky-notes.db with dummy users, products, and comments.
+
+$ curl -s -i -b fresh.jar "$B/api/me/"
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Access-Control-Allow-Origin: http://127.0.0.1:5173
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Content-Type: application/json; charset=utf-8
+Content-Length: 36
+ETag: W/"24-1PtX0BgrtAbTSmX/DBWQ3lrpHC8"
+Date: Tue, 08 Dec 2026 11:26:16 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"user":{"id":2,"username":"alice"}}
+

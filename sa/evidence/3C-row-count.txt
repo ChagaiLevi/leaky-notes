@@ -1,0 +1,6 @@
+# 3C · Number of rows in sessions
+# B=http://127.0.0.1:3001
+
+$ sqlite3 ../backend/data/leaky-notes.db "SELECT COUNT(*) FROM sessions;"
+53
+

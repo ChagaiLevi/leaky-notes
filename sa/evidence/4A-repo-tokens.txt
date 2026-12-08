@@ -1,0 +1,39 @@
+# 4A · Tokens from the public repo (late November)
+# B=http://127.0.0.1:3001
+
+$ tail -n 1 ../am/alice.jar | cut -f5
+0
+
+$ curl -s -i -b ../am/alice.jar "$B/api/me/"
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Access-Control-Allow-Origin: http://127.0.0.1:5173
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Content-Type: application/json; charset=utf-8
+Content-Length: 36
+ETag: W/"24-1PtX0BgrtAbTSmX/DBWQ3lrpHC8"
+Date: Tue, 08 Dec 2026 11:26:15 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"user":{"id":2,"username":"alice"}}
+
+$ tail -n 1 ../am/bob.jar | cut -f5
+0
+
+$ curl -s -i -b ../am/bob.jar "$B/api/me/"
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Access-Control-Allow-Origin: http://127.0.0.1:5173
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Content-Type: application/json; charset=utf-8
+Content-Length: 34
+ETag: W/"22-MTNh50vo0JDdCpzsvux2VBZXojA"
+Date: Tue, 08 Dec 2026 11:26:15 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"user":{"id":3,"username":"bob"}}
+

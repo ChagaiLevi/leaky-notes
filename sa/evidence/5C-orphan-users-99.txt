@@ -1,0 +1,8 @@
+# 5C · Orphan session on /api/users/99
+# B=http://127.0.0.1:3001
+
+$ curl -s -i --max-time 5 -b "session=orphan-test" -w "\ncode: %{http_code}\n" "$B/api/users/99"; echo "curl exit code: $?"
+
+code: 000
+curl exit code: 28
+

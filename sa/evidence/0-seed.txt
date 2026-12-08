@@ -1,0 +1,10 @@
+# 0 · Starting state: seed before step 1
+# B=http://127.0.0.1:3001
+
+$ (cd ../backend && npm run seed)
+
+> leaky-notes-backend@1.0.0 seed
+> node scripts/seed.js
+
+Seeded data/leaky-notes.db with dummy users, products, and comments.
+

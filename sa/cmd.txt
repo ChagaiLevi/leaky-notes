@@ -1,0 +1,316 @@
+┌──(mchag㉿Chagai)-[~/cyber-lab/leaky-notes]
+└─$ cd ~/cyber-lab/leaky-notes/sa
+B="http://127.0.0.1:3001"
+
+┌──(mchag㉿Chagai)-[~/cyber-lab/leaky-notes/sa]
+└─$ curl -i -X POST -c a1.jar -H "username: alice" -H "password: dummy-alice-password" "$B/api/login"
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Access-Control-Allow-Origin: http://127.0.0.1:5173
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Set-Cookie: session=bb870e362c62a6dbd706ba2e4ba7968e6713dff61cd3b8fd0f3f43b46bf4b0ba; Path=/; HttpOnly; SameSite=Strict
+Content-Type: application/json; charset=utf-8
+Content-Length: 35
+ETag: W/"23-vl56QGuPYbdiMYmf3HIQhP74F7w"
+Date: Sun, 06 Dec 2026 17:19:52 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"username":"alice","success":true}
+┌──(mchag㉿Chagai)-[~/cyber-lab/leaky-notes/sa]
+└─$ curl -i -X POST -c a2.jar -H "username: alice" -H "password: dummy-alice-password" "$B/api/login"
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Access-Control-Allow-Origin: http://127.0.0.1:5173
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Set-Cookie: session=6f42546368f29214756dfc1dcbb52b4cc76bb49bfd78c8d5ccdd5791da0ec63e; Path=/; HttpOnly; SameSite=Strict
+Content-Type: application/json; charset=utf-8
+Content-Length: 35
+ETag: W/"23-vl56QGuPYbdiMYmf3HIQhP74F7w"
+Date: Sun, 06 Dec 2026 17:20:14 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"username":"alice","success":true}
+┌──(mchag㉿Chagai)-[~/cyber-lab/leaky-notes/sa]
+└─$ tail -n 1 a1.jar | cut -f7
+tail -n 1 a1.jar | cut -f7 | tr -d '\n' | wc -c
+bb870e362c62a6dbd706ba2e4ba7968e6713dff61cd3b8fd0f3f43b46bf4b0ba
+64
+
+┌──(mchag㉿Chagai)-[~/cyber-lab/leaky-notes/sa]
+└─$ tail -n 1 a2.jar | cut -f7
+tail -n 1 a2.jar | cut -f7 | tr -d '\n' | wc -c
+6f42546368f29214756dfc1dcbb52b4cc76bb49bfd78c8d5ccdd5791da0ec63e
+64
+
+┌──(mchag㉿Chagai)-[~/cyber-lab/leaky-notes/sa]
+└─$ curl -s -i -b "session=attacker123" "$B/api/me/"
+HTTP/1.1 401 Unauthorized
+X-Powered-By: Express
+Access-Control-Allow-Origin: http://127.0.0.1:5173
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Content-Type: application/json; charset=utf-8
+Date: Sun, 06 Dec 2026 17:55:36 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Content-Length: 0
+
+
+┌──(mchag㉿Chagai)-[~/cyber-lab/leaky-notes/sa]
+└─$ curl -i -X POST -b "session=attacker123 -H "username: alice" -H "password: dummy-alice-password" "$B/api/login"
+> ^C
+
+┌──(mchag㉿Chagai)-[~/cyber-lab/leaky-notes/sa]
+└─$ curl -i -X POST -b "session=attacker123 -H "username: alice" -H "password: dummy-alice-password" "$B/api/login"
+> 
+> 
+> ^C
+
+┌──(mchag㉿Chagai)-[~/cyber-lab/leaky-notes/sa]
+└─$ curl -i -X POST -b "session=attacker123" -H "username: alice" -H "password: dummy-alice-password" "$B/api/login"
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Access-Control-Allow-Origin: http://127.0.0.1:5173
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Set-Cookie: session=75245f2448fb35b266f47a2048826ad72cfee2f158a35776fe21c7498b1ac573; Path=/; HttpOnly; SameSite=Strict
+Content-Type: application/json; charset=utf-8
+Content-Length: 35
+ETag: W/"23-vl56QGuPYbdiMYmf3HIQhP74F7w"
+Date: Sun, 06 Dec 2026 17:57:15 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"username":"alice","success":true}
+┌──(mchag㉿Chagai)-[~/cyber-lab/leaky-notes/sa]
+└─$ curl -i -X POST -b "session=attacker123" "$B/api/login"
+HTTP/1.1 401 Unauthorized
+X-Powered-By: Express
+Access-Control-Allow-Origin: http://127.0.0.1:5173
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Content-Type: application/json; charset=utf-8
+Date: Sun, 06 Dec 2026 17:57:30 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Content-Length: 0
+
+
+┌──(mchag㉿Chagai)-[~/cyber-lab/leaky-notes/sa]
+└─$ curl -s -X POST -H "username: bob" -H "password: dummy-bob-password" \
+     -b a1.jar -c a1-then-bob.jar -o /dev/null "$B/api/login"
+
+┌──(mchag㉿Chagai)-[~/cyber-lab/leaky-notes/sa]
+└─$ curl -s -X POST -H "username: bob" -H "password: dummy-bob-password" -b a1.jar -c a1-then-bob.jar -o /dev/null "$B/api/login"
+
+┌──(mchag㉿Chagai)-[~/cyber-lab/leaky-notes/sa]
+└─$ curl -s -X POST -H "username: bob" -H "password: dummy-bob-password" -b a1.jar -c a1-then-bob.jar -o /dev/null "$B/api/login"
+
+┌──(mchag㉿Chagai)-[~/cyber-lab/leaky-notes/sa]
+└─$ curl -s -b a1.jar "$B/api/login"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>Cannot GET /api/login</pre>
+</body>
+</html>
+
+┌──(mchag㉿Chagai)-[~/cyber-lab/leaky-notes/sa]
+└─$ curl -s -b a1.jar "$B/api/me/"
+{"user":{"id":2,"username":"alice"}}
+┌──(mchag㉿Chagai)-[~/cyber-lab/leaky-notes/sa]
+└─$ curl -s -b a1-then-bob.jar "$B/api/me/"
+{"user":{"id":3,"username":"bob"}}
+┌──(mchag㉿Chagai)-[~/cyber-lab/leaky-notes/sa]
+└─$ curl -s -b a2.jar "$B/api/me/"
+{"user":{"id":2,"username":"alice"}}
+┌──(mchag㉿Chagai)-[~/cyber-lab/leaky-notes/sa]
+└─$ cd ../backend
+
+┌──(mchag㉿Chagai)-[~/cyber-lab/leaky-notes/backend]
+└─$ sqlite3 data/leaky-notes.db ".schema sessions"
+CREATE TABLE sessions (
+    session_id TEXT PRIMARY KEY,
+    user_id INTEGER NOT NULL
+  );
+
+┌──(mchag㉿Chagai)-[~/cyber-lab/leaky-notes/backend]
+└─$ sqlite3 data/leaky-notes.db "SELECT COUNT(*) FROM sessions;"
+╭──────────╮
+│ COUNT(*) │
+╞══════════╡
+│       47 │
+╰──────────╯
+
+┌──(mchag㉿Chagai)-[~/cyber-lab/leaky-notes/backend]
+└─$ sqlite3 data/leaky-notes.db "SELECT user_id, substr(session_id, 1, 12) FROM sessions;"
+╭─────────┬──────────────────────╮
+│ user_id │ substr(session_id... │
+╞═════════╪══════════════════════╡
+│       2 │ 32b1af863975         │
+│       2 │ 4249a789f250         │
+│       2 │ 162e8758a419         │
+│       2 │ 7b1b8592bb95         │
+│       2 │ 71d3a1a21cdb         │
+│       3 │ a738d3df05c6         │
+│       2 │ 7a3ca86bd105         │
+│       3 │ f3f3723f8113         │
+│       2 │ ca534fa6dad0         │
+│       2 │ 3dc771ba3c2d         │
+│       2 │ d274de88438e         │
+│       2 │ 0e3f01acf347         │
+│       2 │ a5b6e0966b26         │
+│       2 │ 0971f3533de6         │
+│       2 │ d4558c7ac424         │
+│       2 │ ec61170965ed         │
+│       2 │ 0f5eebd824ea         │
+│       2 │ a1e179b73041         │
+│       2 │ d4c13c0f0b96         │
+│       3 │ 08ebae7dc0da         │
+│       2 │ a8d6a471b185         │
+│       2 │ ddc86346f5cc         │
+│       3 │ d36540f0f910         │
+│       2 │ 208a70a239fc         │
+│       2 │ c3a4d52b2e4a         │
+│       2 │ baa5dfdb13cb         │
+│       2 │ c7437005e0a1         │
+│       2 │ a4097409b4b1         │
+│       2 │ 121b4b222f91         │
+│       2 │ 70249248564c         │
+│       2 │ cb1c70605290         │
+│       2 │ 0af194eb5bf9         │
+│       2 │ e07f02b7ff1e         │
+│       3 │ 8ad6f56c58b4         │
+│       2 │ 23b94f891efb         │
+│       3 │ 508b44e05183         │
+│       2 │ 513fb9ef62c6         │
+│       3 │ 50f8871d64dd         │
+│       2 │ 8815a95ede1c         │
+│       2 │ 5291e4d46ad5         │
+│       3 │ 586097ffdcc5         │
+│       2 │ bb870e362c62         │
+│       2 │ 6f42546368f2         │
+│       2 │ 75245f2448fb         │
+│       3 │ cd13970a0e13         │
+│       3 │ b1350a0c5191         │
+│       3 │ 2f10c248de21         │
+╰─────────┴──────────────────────╯
+
+┌──(mchag㉿Chagai)-[~/cyber-lab/leaky-notes/backend]
+└─$ ^C
+
+┌──(mchag㉿Chagai)-[~/cyber-lab/leaky-notes/backend]
+└─$ tail -n 1 ../am/alice.jar | cut -f5
+0
+
+┌──(mchag㉿Chagai)-[~/cyber-lab/leaky-notes/backend]
+└─$ curl -s -i -b ../am/alice.jar "$B/api/me/"
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Access-Control-Allow-Origin: http://127.0.0.1:5173
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Content-Type: application/json; charset=utf-8
+Content-Length: 36
+ETag: W/"24-1PtX0BgrtAbTSmX/DBWQ3lrpHC8"
+Date: Sun, 06 Dec 2026 18:41:42 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"user":{"id":2,"username":"alice"}}
+┌──(mchag㉿Chagai)-[~/cyber-lab/leaky-notes/backend]
+└─$ curl -s -X POST -H "username: alice" -H "password: dummy-alice-password" -c fresh.jar "$B/api/login"
+{"username":"alice","success":true}
+┌──(mchag㉿Chagai)-[~/cyber-lab/leaky-notes/backend]
+└─$ mv fresh.jar ../sa
+
+┌──(mchag㉿Chagai)-[~/cyber-lab/leaky-notes/backend]
+└─$ cd ../sa
+
+┌──(mchag㉿Chagai)-[~/cyber-lab/leaky-notes/sa]
+└─$ curl -s -i -b fresh.jar "$B/api/me/"
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Access-Control-Allow-Origin: http://127.0.0.1:5173
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Content-Type: application/json; charset=utf-8
+Content-Length: 36
+ETag: W/"24-1PtX0BgrtAbTSmX/DBWQ3lrpHC8"
+Date: Sun, 06 Dec 2026 18:46:16 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"user":{"id":2,"username":"alice"}}
+┌──(mchag㉿Chagai)-[~/cyber-lab/leaky-notes/sa]
+└─$ (cd ../backend && npm run seed)
+
+> leaky-notes-backend@1.0.0 seed
+> node scripts/seed.js
+
+Seeded data/leaky-notes.db with dummy users, products, and comments.
+
+┌──(mchag㉿Chagai)-[~/cyber-lab/leaky-notes/sa]
+└─$ curl -s -i -b fresh.jar "$B/api/me/"
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Access-Control-Allow-Origin: http://127.0.0.1:5173
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Content-Type: application/json; charset=utf-8
+Content-Length: 36
+ETag: W/"24-1PtX0BgrtAbTSmX/DBWQ3lrpHC8"
+Date: Sun, 06 Dec 2026 18:47:51 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"user":{"id":2,"username":"alice"}}
+┌──(mchag㉿Chagai)-[~/cyber-lab/leaky-notes/sa]
+└─$ sqlite3 ../backend/data/leaky-notes.db \
+  "INSERT INTO sessions (session_id, user_id) VALUES ('orphan-test', 99);"
+
+┌──(mchag㉿Chagai)-[~/cyber-lab/leaky-notes/sa]
+└─$ curl -s -i --max-time 5 -b "session=orphan-test" "$B/api/me/"
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Access-Control-Allow-Origin: http://127.0.0.1:5173
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Content-Type: application/json; charset=utf-8
+Content-Length: 2
+ETag: W/"2-vyGp6PvFo4RvsFtPoIWeCReyIC8"
+Date: Sun, 06 Dec 2026 18:49:08 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{}
+┌──(mchag㉿Chagai)-[~/cyber-lab/leaky-notes/sa]
+└─$ curl -s -i --max-time 5 -b "session=orphan-test" -w "\ncode: %{http_code}\n" "$B/api/users/99"
+
+code: 000
+
+┌──(mchag㉿Chagai)-[~/cyber-lab/leaky-notes/sa]
+└─$ 
+
+┌──(mchag㉿Chagai)-[~/cyber-lab/leaky-notes/sa]
+└─$ curl -s -i --max-time 5 -b "session=orphan-test" -w "\ncode: %{http_code}\n" "$B/api/users/99"
+
+code: 000
+
+┌──(mchag㉿Chagai)-[~/cyber-lab/leaky-notes/sa]
+└─$ echo "curl exit code: $?"
+curl exit code: 28
+
+┌──(mchag㉿Chagai)-[~/cyber-lab/leaky-notes/sa]
+└─$ sqlite3 ../backend/data/leaky-notes.db "DELETE FROM sessions WHERE session_id = 'orphan-test';"
+
+┌──(mchag㉿Chagai)-[~/cyber-lab/leaky-notes/sa]
+└─$ 

@@ -1,0 +1,5 @@
+# Cleanup · Remove the orphan test row
+# B=http://127.0.0.1:3001
+
+$ sqlite3 ../backend/data/leaky-notes.db "DELETE FROM sessions WHERE session_id = 'orphan-test';"
+

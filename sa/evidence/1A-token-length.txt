@@ -1,0 +1,9 @@
+# 1A · Token length
+# B=http://127.0.0.1:3001
+
+$ tail -n 1 a1.jar | cut -f7 | tr -d '\n' | wc -c
+64
+
+$ tail -n 1 a2.jar | cut -f7 | tr -d '\n' | wc -c
+64
+

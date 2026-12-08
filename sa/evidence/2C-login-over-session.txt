@@ -1,0 +1,11 @@
+# 2C · Previous session after a new login
+# B=http://127.0.0.1:3001
+
+$ curl -s -X POST -H "username: bob" -H "password: dummy-bob-password" -b a1.jar -c a1-then-bob.jar -o /dev/null "$B/api/login"
+
+$ curl -s -b a1.jar "$B/api/me/"
+{"user":{"id":2,"username":"alice"}}
+
+$ curl -s -b a1-then-bob.jar "$B/api/me/"
+{"user":{"id":3,"username":"bob"}}
+

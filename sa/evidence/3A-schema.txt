@@ -1,0 +1,9 @@
+# 3A · Sessions table columns
+# B=http://127.0.0.1:3001
+
+$ sqlite3 ../backend/data/leaky-notes.db ".schema sessions"
+CREATE TABLE sessions (
+    session_id TEXT PRIMARY KEY,
+    user_id INTEGER NOT NULL
+  );
+

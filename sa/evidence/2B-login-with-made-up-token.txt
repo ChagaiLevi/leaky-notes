@@ -1,0 +1,19 @@
+# 2B · Login while sending a made-up token
+# B=http://127.0.0.1:3001
+
+$ curl -s -i -X POST -H "username: alice" -H "password: dummy-alice-password" -b "session=attacker123" "$B/api/login"
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Access-Control-Allow-Origin: http://127.0.0.1:5173
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Set-Cookie: session=6a0cb39fb642f874b27675f5266cef5f395fad7b621b5a1c043e8b2d0e242d95; Path=/; HttpOnly; SameSite=Strict
+Content-Type: application/json; charset=utf-8
+Content-Length: 35
+ETag: W/"23-vl56QGuPYbdiMYmf3HIQhP74F7w"
+Date: Tue, 08 Dec 2026 11:26:15 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"username":"alice","success":true}
+
